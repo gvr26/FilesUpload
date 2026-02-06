@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{%load static%}
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>{%block title%}Base{%endblock%}</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" type="text/css" href="{%static 'style/style.css'%}" />
+</head>
+<body>
+    <div id="main">
+    <div id="header">
+      <div id="logo">
+        <div id="logo_text">
+          <!-- class="logo_colour", allows you to change the colour of the text -->
+          <h1><a href="index.html">Profiles<span class="logo_colour">Uploading</span></a>System</h1>
+          <h2>Project Caption Here</h2>
+        </div>
+      </div>
+
+      <div id="menubar">
+        <ul id="menu">
+          <!-- put class="selected" in the li tag for the selected page - to highlight which page you're on -->
+          <li class="{%if request.resolver_match.url_name == 'home'%}selected{%endif%}"><a href="{%url 'home'%}">Home</a></li>
+
+          <li class="{% if request.resolver_match.url_name == 'profile' %}selected{%endif%}"><a href="{%url 'profile'%}">Upload</a></li>
+
+          <li class="{% if request.resolver_match.url_name == 'search' %}selected{%endif%}"><a href="{%url 'search'%}">Search</a></li>
+
+          <li class="{% if request.resolver_match.url_name == 'delete' %}selected{% endif %}"><a href="{%url 'delete'%}">Delete</a></li>
+
+          <li class="{% if request.resolver_match.url_name == 'modify' %}selected{% endif %}"><a href="#">AboutUs</a></li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div id="content_header"></div>
+    <div id="site_content">
+      <div class="sidebar">
+        <!-- insert your sidebar items here -->          
+        <h3>Latest News</h3>
+        <h5>January 1st, 2026</h5>
+        <p>2026 sees the redesign of our website. Take a look around and let us know what you think.<br /><a href="#">Read more</a></p>
+        <h5>January 1st, 2026</h5>
+        <p>2026 sees the redesign of our website. Take a look around and let us know what you think.<br /><a href="#">Read more</a>  </p>            
+      </div>
+
+
+      <div id="content">
+        <!-- insert the page content here -->
+        {%block content%}This is base template content, modify your content here{%endblock%}
+      </div>
+    </div>
+    
+    <div id="content_footer"></div>
+    <div id="footer">      
+      <p>Copyright &copy; Profilesuploading | <a href="#">Link2</a> | <a href="#">Link2</a> | <a href="#">Link3</a></p>
+    </div>
+  </div>
+</body>
+</html>

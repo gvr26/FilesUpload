@@ -1,0 +1,35 @@
+{%extends 'base.html'%}
+{%block title%} Delete {%endblock%} 
+{%block content%}
+
+<h1>Delete Profile</h1>
+<form method="post">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit">Search</button>
+</form>
+<p style="color:red;">{{message}}</p>
+
+{% if row %}
+<hr>
+<p><b>ID:</b> {{row.id}}</p>
+<p><b>Full Name:</b> {{row.fname}} {{row.lname}}</p>
+<p><b>Email:</b> {{row.email}}</p>
+
+<img src="{{row.photo.url }}" width="120"><br>
+<a href="{{row.doc.url}}" target="_blank">View Document</a>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="rowid" value="{{ row.id }}">
+
+    {% if confirm %}
+        <p style="color:red;">⚠ Are you sure you want to delete this row?</p>
+        <button type="submit" name="confirm_delete">Yes, Delete</button>
+        <button type="submit" name="cancel">Cancel</button>
+    {% else %}
+        <button type="submit" name="delete">Delete</button>
+    {% endif %}
+</form>
+{% endif %}
+{%endblock%} 
